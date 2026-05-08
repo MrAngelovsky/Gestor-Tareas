@@ -1,0 +1,23 @@
+{% extends 'tareas/base.html' %}
+
+{% block title %}Eliminar tarea{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card card-soft border-0">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-3">Eliminar tarea</h1>
+                <p class="mb-4">¿Seguro que deseas eliminar <strong>{{ tarea.titulo }}</strong>?</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-danger" type="submit">Si, eliminar</button>
+                        <a class="btn btn-outline-secondary" href="{% url 'tareas:lista' %}">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
